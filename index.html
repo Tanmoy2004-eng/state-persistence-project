@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A local-first demo of persistent filters, bookmarks and form inputs.">
+  <title>State Persistence Demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">S</span><div><strong>StateKeeper</strong><small>Local-first workspace</small></div></div>
+    <span class="privacy"><span class="dot"></span> Your data stays in this browser</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">HTML · CSS · JAVASCRIPT</p>
+      <h1>Your work, right where you left it.</h1>
+      <p>Search, filter, bookmark and edit notes. Refresh the page or reopen the browser—your saved state will be restored.</p>
+    </section>
+
+    <section class="stats" aria-label="Summary">
+      <article class="stat-card"><span class="stat-icon">▤</span><div><span class="stat-label">Visible items</span><strong id="visibleCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">★</span><div><span class="stat-label">Bookmarks</span><strong id="bookmarkCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">✓</span><div><span class="stat-label">Saved form</span><strong id="saveStatus">Ready</strong></div></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">BROWSE</p><h2>Example resources</h2></div>
+        <button class="button button-quiet" id="resetFilters" type="button">Reset filters</button>
+      </div>
+      <div class="filters">
+        <label class="search-field"><span>⌕</span><input id="searchInput" type="search" placeholder="Search resources..." autocomplete="off"></label>
+        <label class="select-wrap"><span class="sr-only">Category</span><select id="categoryFilter"><option value="all">All categories</option><option value="Guide">Guides</option><option value="Tool">Tools</option><option value="Reference">References</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Sort</span><select id="sortFilter"><option value="name">Name A–Z</option><option value="newest">Newest first</option></select></label>
+        <label class="check-filter"><input id="bookmarksOnly" type="checkbox"> Bookmarked only</label>
+      </div>
+      <div id="resourceList" class="resource-list" aria-live="polite"></div>
+      <p id="emptyState" class="empty-state" hidden>No resources match these filters. Try changing your search.</p>
+    </section>
+
+    <section class="panel form-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">AUTOSAVE FORM</p><h2>Personal workspace note</h2><p class="muted">These fields are saved in localStorage as you type.</p></div>
+        <span class="saved-pill" id="savedPill">● Saved locally</span>
+      </div>
+      <form id="noteForm">
+        <div class="form-grid">
+          <label>Title<input id="noteTitle" name="title" type="text" placeholder="e.g. Follow-up tasks"></label>
+          <label>Priority<select id="notePriority" name="priority"><option value="Normal">Normal</option><option value="High">High</option><option value="Low">Low</option></select></label>
+        </div>
+        <label>Notes<textarea id="noteBody" name="body" rows="5" placeholder="Write something here. Refresh the page to test persistence..."></textarea></label>
+        <div class="form-actions"><button class="button button-primary" type="submit">Save note</button><button class="button button-quiet" id="clearNote" type="button">Clear note</button></div>
+      </form>
+      <p class="helper">Temporary example: <span id="sessionMessage">No session message saved.</span></p>
+      <label class="session-field">Session-only message<input id="sessionInput" type="text" placeholder="Stored until this tab's session ends"></label>
+    </section>
+
+    <section class="panel storage-panel">
+      <div><p class="eyebrow">DATA CONTROLS</p><h2>Manage saved data</h2><p class="muted">Resetting filters does not remove bookmarks or your note.</p></div>
+      <div class="storage-actions">
+        <button class="button button-outline" id="exportData" type="button">Export backup</button>
+        <button class="button button-danger" id="clearAll" type="button">Clear all local data</button>
+      </div>
+    </section>
+    <footer>StateKeeper demo · Data is stored locally in your browser. Clearing browser site data will remove it.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
